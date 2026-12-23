@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#145C45" />
+  <meta name="description" content="LeadTrack — Role-based lead management, meetings, follow-ups, and monthly targets CRM." />
+  <title>Sign In — LeadTrack</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand-panel" aria-label="LeadTrack overview">
+      <div class="brand-lockup">
+        <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
+        <div>
+          <div class="brand-name">LeadTrack</div>
+          <div class="brand-tagline">Sales Pipeline &amp; Target Tracking</div>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <h1>Every prospect, visit, meeting, and monthly target in one place.</h1>
+        <p>
+          Built for field agents, Development Officers, and branch administrators with strict database-level access control and offline lead capture.
+        </p>
+        <ul class="auth-feature-list">
+          <li><span class="auth-feature-dot" aria-hidden="true">✓</span> Complete lead stage history &amp; stale-lead alerts (14 days)</li>
+          <li><span class="auth-feature-dot" aria-hidden="true">✓</span> Joint DO meeting requests, scheduling &amp; outcomes</li>
+          <li><span class="auth-feature-dot" aria-hidden="true">✓</span> Asia/Kolkata monthly targets vs actual performance</li>
+          <li><span class="auth-feature-dot" aria-hidden="true">✓</span> Installable Android PWA with offline sync &amp; conflict alerts</li>
+        </ul>
+      </div>
+
+      <div class="auth-panel-foot">
+        Protected by Supabase Auth &amp; PostgreSQL Row Level Security. Accounts are provisioned by your administrator only.
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-mobile-brand">
+          <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
+          <div>
+            <div class="brand-name">LeadTrack</div>
+            <div class="brand-tagline muted">Lead &amp; Performance Tracker</div>
+          </div>
+        </div>
+
+        <h2>Sign in to LeadTrack</h2>
+        <p class="auth-subtitle">Enter your assigned work email and password to access your dashboard.</p>
+
+        <div id="supabase-setup-banner" class="setup-box hidden" role="status">
+          <strong>Supabase configuration required</strong>
+          <span>Set your public Supabase Project URL and Anon Key in <code>js/config.js</code>, or connect below for this browser. Never enter a service_role key.</span>
+          <div style="margin-top:8px;">
+            <button type="button" id="toggle-setup-form" class="setup-toggle-link">Configure connection now</button>
+          </div>
+          <form id="runtime-config-form" class="stack-sm hidden" style="margin-top:12px;" novalidate>
+            <div class="form-group">
+              <label for="cfg-url" class="form-label">Supabase Project URL</label>
+              <input id="cfg-url" type="url" class="input" placeholder="https://your-project.supabase.co" autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label for="cfg-anon" class="form-label">Supabase Anon (Public) Key</label>
+              <input id="cfg-anon" type="text" class="input mono" placeholder="eyJhbGciOi..." autocomplete="off" required />
+            </div>
+            <div class="row-wrap">
+              <button type="submit" class="btn btn-primary btn-sm">Save &amp; Connect</button>
+              <button type="button" id="clear-runtime-config" class="btn btn-ghost btn-sm">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="login-alert" class="banner banner-danger hidden" role="alert" style="margin-bottom:16px;"></div>
+
+        <form id="login-form" class="stack-md" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Email address</label>
+            <input id="email" name="email" type="email" class="input" placeholder="you@example.com" autocomplete="username" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block">
+            <span id="login-btn-label">Sign in</span>
+          </button>
+        </form>
+
+        <div class="auth-note">
+          <span><strong>Need an account?</strong> Public registration is disabled. Contact your Development Officer or Master Admin for access.</span>
+          <span id="install-pwa-wrap" class="hidden">
+            <button type="button" id="install-pwa-btn" class="btn btn-secondary btn-sm btn-block">Install LeadTrack App</button>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/login-page.js"></script>
+</body>
+</html>

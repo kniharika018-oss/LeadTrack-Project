@@ -1,0 +1,4 @@
+# Supabase CLI local configuration for LeadTrack Edge Function
+[functions.admin-users]
+entrypoint = "./functions/admin-users/index.js"
+verify_jwt = true

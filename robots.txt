@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /dashboard.html
+Disallow: /js/
+Disallow: /supabase/

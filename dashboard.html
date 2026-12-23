@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#145C45" />
+  <meta name="description" content="LeadTrack CRM workspace for leads, meetings, targets, and team management." />
+  <title>LeadTrack — Dashboard</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="boot-loader" class="page-boot-loader" role="status" aria-live="polite">
+    <div class="spinner spinner-lg"></div>
+    <p class="muted" style="font-size:0.9rem;">Verifying session &amp; permissions...</p>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" id="sidebar-brand-link" style="text-decoration:none;">
+          <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" />
+          <span>LeadTrack</span>
+        </a>
+        <button type="button" id="sidebar-close" class="sidebar-close" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div id="sidebar-avatar" class="avatar">LT</div>
+          <div class="user-mini-info">
+            <div id="sidebar-user-name" class="user-mini-name">Loading...</div>
+            <div id="sidebar-user-role" class="user-mini-role">—</div>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm btn-block">
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-btn" class="menu-btn" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div style="min-width:0;">
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Asia/Kolkata (IST) reporting window</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="sync-status-btn" class="sync-pill" title="Offline sync status">
+            <span class="sync-dot"></span>
+            <span id="sync-status-text" class="sync-text-desktop">Online</span>
+          </button>
+          <button type="button" id="quick-add-lead-btn" class="btn btn-primary btn-sm">
+            + Add Lead
+          </button>
+        </div>
+      </header>
+
+      <div id="status-banners" class="status-banners"></div>
+
+      <main id="view-container" class="view-container" tabindex="-1"></main>
+    </div>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile navigation">
+      <div id="bottom-nav-inner" class="bottom-nav-inner"></div>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="drawer-root"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

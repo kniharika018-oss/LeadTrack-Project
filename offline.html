@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#145C45" />
+  <title>Offline — LeadTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+  <link rel="stylesheet" href="/css/variables.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <main style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;">
+    <div class="card" style="max-width:440px;width:100%;text-align:center;">
+      <div class="card-body stack-md" style="align-items:center;">
+        <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" width="52" height="52" style="border-radius:12px;" />
+        <h1 style="font-size:1.35rem;">You're currently offline</h1>
+        <p class="muted" style="font-size:0.9rem;">
+          You can still open LeadTrack to capture new leads locally. They will be queued safely on this device and synced automatically once your internet returns.
+        </p>
+        <div class="row-wrap" style="justify-content:center;">
+          <a href="/dashboard.html#leads" class="btn btn-primary">Open Cached Workspace</a>
+          <button type="button" class="btn btn-outline" onclick="location.reload()">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

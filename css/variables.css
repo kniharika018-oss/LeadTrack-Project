@@ -1,0 +1,76 @@
+/* =============================================================================
+   LeadTrack Design Tokens
+   Modern professional CRM palette anchored around #145C45, #E8F3ED, #F4F7F5
+   ============================================================================= */
+
+:root {
+  /* Brand Colors */
+  --primary: #145C45;
+  --primary-hover: #0F4A37;
+  --primary-active: #0B3A2B;
+  --primary-light: #1F7A5C;
+  --secondary: #E8F3ED;
+  --secondary-hover: #D6EAE0;
+  --bg: #F4F7F5;
+
+  /* Neutral Surfaces */
+  --surface: #FFFFFF;
+  --surface-muted: #F9FBFA;
+  --border: #DCE5DF;
+  --border-strong: #C3D1C8;
+
+  /* Typography Colors */
+  --text: #16241E;
+  --text-secondary: #485B52;
+  --text-muted: #6C7F76;
+  --text-inverse: #FFFFFF;
+
+  /* Semantic Status Colors */
+  --success: #15803D;
+  --success-bg: #ECFDF3;
+  --warning: #B45309;
+  --warning-bg: #FFFBEB;
+  --warning-border: #FDE68A;
+  --danger: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --info: #1D4ED8;
+  --info-bg: #EFF6FF;
+  --info-border: #BFDBFE;
+  --stale: #C2410C;
+  --stale-bg: #FFF7ED;
+  --stale-border: #FED7AA;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(20, 92, 69, 0.04);
+  --shadow-sm: 0 2px 6px rgba(16, 36, 28, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 36, 28, 0.08);
+  --shadow-lg: 0 18px 40px rgba(16, 36, 28, 0.14);
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+  --bottom-nav-height: 64px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Transitions */
+  --ease: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index layers */
+  --z-topbar: 20;
+  --z-sidebar: 40;
+  --z-backdrop: 35;
+  --z-modal: 60;
+  --z-drawer: 55;
+  --z-toast: 80;
+}
