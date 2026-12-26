@@ -16,8 +16,8 @@ import { GENERIC_LOGIN_ERROR } from './constants.js';
 let deferredInstallPrompt = null;
 
 function registerSW() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
   }
 }
 
@@ -73,7 +73,7 @@ async function redirectIfAlreadySignedIn() {
     if (!session?.user) return;
     const profile = await fetchActiveProfile(supabase, session.user.id);
     if (profile && profile.is_active) {
-      window.location.replace('/dashboard.html#dashboard');
+      window.location.replace('./dashboard.html#dashboard');
     } else {
       await supabase.auth.signOut().catch(() => {});
     }
@@ -155,7 +155,7 @@ function init() {
     await withSubmitLock(submitBtn, 'Signing in...', async () => {
       try {
         await signInWithPassword(email, password);
-        window.location.replace('/dashboard.html#dashboard');
+        window.location.replace('./dashboard.html#dashboard');
       } catch (err) {
         showAlert(err?.message || GENERIC_LOGIN_ERROR);
       }

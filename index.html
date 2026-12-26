@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#145C45" />
   <meta name="description" content="LeadTrack — Role-based lead management, meetings, follow-ups, and monthly targets CRM." />
   <title>Sign In — LeadTrack</title>
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
-  <link rel="apple-touch-icon" href="/assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="/css/variables.css" />
-  <link rel="stylesheet" href="/css/base.css" />
-  <link rel="stylesheet" href="/css/components.css" />
-  <link rel="stylesheet" href="/css/auth.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
 </head>
 <body>
   <main class="auth-page">
     <section class="auth-brand-panel" aria-label="LeadTrack overview">
       <div class="brand-lockup">
-        <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
+        <img src="./assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
         <div>
           <div class="brand-name">LeadTrack</div>
           <div class="brand-tagline">Sales Pipeline &amp; Target Tracking</div>
@@ -46,7 +46,7 @@
     <section class="auth-form-panel">
       <div class="auth-card">
         <div class="auth-card-mobile-brand">
-          <img src="/assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
+          <img src="./assets/icons/icon.svg" alt="LeadTrack emblem" class="brand-logo" />
           <div>
             <div class="brand-name">LeadTrack</div>
             <div class="brand-tagline muted">Lead &amp; Performance Tracker</div>
@@ -111,6 +111,12 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script type="module" src="/js/login-page.js"></script>
+  <noscript>
+    <div style="padding:16px;text-align:center;background:#FEF2F2;color:#7F1D1D;font-family:sans-serif;">
+      JavaScript is required to run LeadTrack. Please enable JavaScript and reload.
+    </div>
+  </noscript>
+  <script src="./js/file-guard.js"></script>
+  <script type="module" src="./js/login-page.js"></script>
 </body>
 </html>

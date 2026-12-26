@@ -327,11 +327,11 @@ CREATE POLICY targets_delete ON public.monthly_targets
   USING (public.is_master_admin());
 
 -- -----------------------------------------------------------------------------
--- 8. Explicit Grants for authenticated role only (never anon!)
+-- 8. Explicit Grants for authenticated role only (never PUBLIC/anon!)
 -- -----------------------------------------------------------------------------
 REVOKE ALL ON public.profiles, public.lead_stages, public.products, public.lead_sources,
   public.leads, public.lead_stage_history, public.agent_visits, public.meetings,
-  public.monthly_targets, public.leads_enriched FROM anon;
+  public.monthly_targets, public.leads_enriched FROM anon, PUBLIC;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON
   public.profiles, public.lead_stages, public.products, public.lead_sources,
@@ -339,6 +339,30 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON
   public.monthly_targets TO authenticated;
 
 GRANT SELECT ON public.leads_enriched TO authenticated;
+
+REVOKE EXECUTE ON FUNCTION
+  public.get_my_profile(),
+  public.check_duplicate_mobile(TEXT, UUID, UUID),
+  public.reassign_lead(UUID, UUID, TEXT),
+  public.reassign_agent(UUID, UUID),
+  public.reorder_lead_stages(UUID[]),
+  public.delete_lead_stage(UUID),
+  public.sync_offline_lead(JSONB),
+  public.get_targets_with_actuals(TEXT, UUID, UUID),
+  public.current_user_is_active(),
+  public.current_user_role(),
+  public.current_user_do_id(),
+  public.is_master_admin(),
+  public.is_admin_do(),
+  public.is_active_agent(),
+  public.normalize_mobile(TEXT)
+FROM PUBLIC, anon;
+
+REVOKE EXECUTE ON FUNCTION
+  public.agent_visits_after_insert(),
+  public.leads_after_audit(),
+  public.meetings_after_update()
+FROM PUBLIC, anon, authenticated;
 
 GRANT EXECUTE ON FUNCTION
   public.get_my_profile(),

@@ -166,8 +166,8 @@ export async function handleLogout(userId, supabase = null) {
 
 export function redirectToLogin(reason = '') {
   const target = reason
-    ? `/index.html?msg=${encodeURIComponent(reason)}`
-    : '/index.html';
+    ? `./index.html?msg=${encodeURIComponent(reason)}`
+    : './index.html';
   window.location.replace(target);
 }
 

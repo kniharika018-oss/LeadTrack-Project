@@ -67,11 +67,14 @@ for (const file of frontendFiles) {
   }
 }
 
-// 4. Verify manifest icons & HTML local assets exist
+// 4. Verify manifest icons & HTML local assets exist (and use portable relative ./ paths)
 const manifestPath = path.join(ROOT, 'manifest.webmanifest');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 for (const icon of manifest.icons || []) {
-  const target = path.join(ROOT, icon.src.replace(/^\//, ''));
+  if (/^\/(?!\/)/.test(icon.src)) {
+    errors.push(`Root-relative icon path in manifest.webmanifest (use ./): ${icon.src}`);
+  }
+  const target = path.resolve(ROOT, icon.src);
   if (!fs.existsSync(target)) {
     errors.push(`Missing manifest icon: ${icon.src}`);
   }
@@ -79,12 +82,53 @@ for (const icon of manifest.icons || []) {
 
 for (const htmlFile of ['index.html', 'dashboard.html', 'offline.html']) {
   const html = fs.readFileSync(path.join(ROOT, htmlFile), 'utf8');
-  const matches = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)];
+  const matches = [...html.matchAll(/(?:href|src)="(\.?\/[^"]+)"/g)];
   for (const m of matches) {
-    const clean = m[1].split('?')[0].split('#')[0];
-    const target = path.join(ROOT, clean.replace(/^\//, ''));
+    const raw = m[1];
+    if (/^\/(?!\/)/.test(raw)) {
+      errors.push(`Root-relative asset path in ${htmlFile} (use ./): ${raw}`);
+    }
+    const clean = raw.split('?')[0].split('#')[0];
+    const target = path.resolve(ROOT, clean);
     if (!fs.existsSync(target)) {
-      errors.push(`Broken asset reference in ${htmlFile}: ${m[1]}`);
+      errors.push(`Broken asset reference in ${htmlFile}: ${raw}`);
+    }
+  }
+}
+
+// 4b. Verify all JS ES module named imports match exports in target files
+const jsModules = allFiles.filter((f) => path.relative(ROOT, f).startsWith('js' + path.sep) && f.endsWith('.js'));
+const exportsMap = new Map();
+for (const f of jsModules) {
+  const src = fs.readFileSync(f, 'utf8');
+  const names = new Set();
+  for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function|const|let|var|class)\s+([A-Za-z0-9_$]+)/g)) {
+    names.add(m[1]);
+  }
+  for (const m of src.matchAll(/export\s*\{([^}]+)\}/g)) {
+    for (const p of m[1].split(',')) {
+      const parts = p.trim().split(/\s+as\s+/);
+      if (parts[parts.length - 1]) names.add(parts[parts.length - 1].trim());
+    }
+  }
+  exportsMap.set(path.resolve(f), names);
+}
+for (const f of jsModules) {
+  const src = fs.readFileSync(f, 'utf8');
+  for (const m of src.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g)) {
+    const target = path.resolve(path.dirname(f), m[2]);
+    if (!exportsMap.has(target)) {
+      errors.push(`Missing imported module in ${path.relative(ROOT, f)}: ${m[2]}`);
+      continue;
+    }
+    const avail = exportsMap.get(target);
+    for (const p of m[1].split(',')) {
+      const cleaned = p.trim();
+      if (!cleaned) continue;
+      const orig = cleaned.split(/\s+as\s+/)[0].trim();
+      if (!avail.has(orig)) {
+        errors.push(`Missing export "${orig}" imported by ${path.relative(ROOT, f)} from ${m[2]}`);
+      }
     }
   }
 }

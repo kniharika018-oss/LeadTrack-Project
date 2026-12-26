@@ -5,6 +5,7 @@
   "type": "module",
   "description": "LeadTrack — HTML5/CSS3/Vanilla JS Lead Management & Performance Tracking PWA backed by Supabase.",
   "scripts": {
+    "start": "node scripts/serve.js",
     "test": "node --test tests/logic.test.js",
     "check": "node scripts/check-syntax.js",
     "icons": "node scripts/generate-icons.js"

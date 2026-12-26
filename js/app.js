@@ -204,8 +204,8 @@ function navigate(route, routeParams = {}) {
 }
 
 function setupServiceWorkerUpdates() {
-  if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('/sw.js', { scope: '/' })
+  if (!('serviceWorker' in navigator) || window.location.protocol === 'file:') return;
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
     .then((reg) => {
       if (reg.waiting) {
         waitingSW = reg.waiting;
@@ -325,7 +325,7 @@ async function bootstrap() {
 
   // Watch for sign-out / revocation in other tabs
   watchAuthState(() => {
-    window.location.replace('/index.html');
+    window.location.replace('./index.html');
   });
 
   // Initial route

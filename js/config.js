@@ -8,8 +8,8 @@
 // =============================================================================
 
 export const APP_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: '',
+  SUPABASE_URL: 'https://uvxhbzfllkikzecnqtoa.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV2eGhiemZsbGtpa3plY25xdG9hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMjczNTksImV4cCI6MjExMzYwMzM1OX0.lY2gu1O5o1YBr4Czm4FoA3l89B3_RKJ-141E3ZjPkSA',
   TIMEZONE: 'Asia/Kolkata',
   STALE_DAYS: 14,
   DEFAULT_PAGE_SIZE: 15,
